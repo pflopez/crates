@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crates: the album cover connections game</title>
+<meta name="description" content="Sixteen album covers. Four hidden links. Find them all.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#dfe6e1;--ink:#14201b;--soft:#52615a;--line:#b3c0b8;--g0:#f5c83b;--g1:#7ecb8f;--g2:#7fb4ee;--g3:#f08a6c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.4 "Instrument Sans",sans-serif;min-height:100vh}
+main{width:min(100% - 24px,620px,max(340px,100vh - 250px));margin:auto;padding:18px 0 40px}
+header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:900 clamp(32px,8vw,50px)/.9 Anybody,sans-serif;font-stretch:150%;margin:0;letter-spacing:-.03em}
+header p{margin:14px 0;flex-basis:100%;color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
+#lang{display:flex}#lang button{min-width:48px;padding:0 12px}#lang button:first-child{border-radius:99px 0 0 99px;border-right:0}#lang button:last-child{border-radius:0 99px 99px 0}
+button{font:600 15px "Instrument Sans",sans-serif;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:99px;min-height:44px;padding:0 17px;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #1c62d1;outline-offset:3px}
+nav button{width:44px;padding:0;border-radius:50%}
+nav [aria-current=true],#lang [aria-pressed=true],.primary,[aria-pressed=true].opt{background:var(--ink);color:var(--paper)}
+nav .done::after{content:"✓";font-size:11px;margin-left:2px}
+#solved,#grid{display:grid;gap:8px}
+#solved:not(:empty){margin-bottom:8px}
+#grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{position:relative;aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:2px;background:#c5d0c9;box-shadow:0 1px 3px #14201b55;transition:transform .15s,box-shadow .15s}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px}
+.tile .cap{position:absolute;inset:auto 0 0;background:#14201be8;color:#fff;font-size:clamp(9px,2.2vw,12px);line-height:1.2;padding:4px 5px;text-align:left;display:none;overflow-wrap:anywhere}
+.titles .cap,.tile.broken .cap{display:block}.tile.broken img{visibility:hidden}
+.tile[aria-pressed=true]{transform:scale(.9);box-shadow:0 0 0 4px var(--paper),0 0 0 8px var(--ink)}
+.tile[aria-pressed=true]::after{content:"✓";position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;line-height:22px}
+.shake .tile[aria-pressed=true]{animation:sh .4s}
+@keyframes sh{25%{transform:scale(.9) translateX(-6px)}75%{transform:scale(.9) translateX(6px)}}
+.row{padding:12px;border-radius:2px;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.row h2{font:800 19px/1.15 Anybody,sans-serif;font-stretch:115%;margin:0 0 9px}
+.row ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:12px;line-height:1.25}
+.row img{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:5px;background:#0002}
+.row a{color:inherit;text-decoration:none;overflow-wrap:anywhere}.row a:hover b{text-decoration:underline}.row b{display:block}
+#status{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#msg{font-weight:700}
+#lives{display:flex;gap:5px;align-items:center;color:var(--soft);font-size:14px;white-space:nowrap}
+.disc{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,var(--paper) 0 2px,var(--g3) 2px 5px,var(--ink) 5.5px);transition:.3s}
+.disc.gone{background:none;border:1.5px dashed var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:8px}.bar+.bar{margin-top:8px}
+[hidden]{display:none!important}
+footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+footer a{color:inherit}
+dialog{border:0;padding:14px;background:var(--paper);color:var(--ink);width:min(92vw,520px);box-shadow:0 20px 70px #0008}
+dialog::backdrop{background:#14201bcc}dialog img{width:100%;aspect-ratio:1;object-fit:contain;display:block;margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<header><h1>Crates</h1><div id="lang" role="group" aria-label="Language / Idioma"><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="es" lang="es" aria-label="Español">ES</button></div><nav></nav><p data-t="intro"></p></header>
+<section id="solved"></section><section id="grid"></section>
+<div id="status"><span id="msg" role="status"></span><span id="lives"></span></div>
+<div class="bar" id="play"><button class="primary" id="submit" data-t="submit"></button><button id="shuffle" data-t="shuffle"></button><button id="clear" data-t="clear"></button></div>
+<div class="bar" id="aids"><button id="zoom" data-t="zoom"></button><button id="titles" class="opt" aria-pressed="false"></button></div>
+<div class="bar" id="end" hidden><button class="primary" id="share" data-t="share"></button><button id="again" data-t="again"></button><button id="next" data-t="next"></button></div>
+<footer><span data-t="foot1"></span> <a href="https://coverartarchive.org">Cover Art Archive</a>.</footer>
+</main><dialog id="dlg"><img alt=""><button class="primary" data-t="close"></button></dialog>
+<script src="puzzles.js"></script><script>
+const NAME='Crates';
+const T={
+en:{title:'the album cover connections game',desc:'Sixteen album covers. Four hidden links. Find them all.',
+intro:'Find the connections between the albums: four groups of four.',
+submit:'Submit',shuffle:'Shuffle',clear:'Deselect',zoom:'Look closer',show:'Show titles',hide:'Hide titles',share:'Copy result',again:'Play again',next:'Next puzzle',close:'Close',
+foot1:'A free fan-made game. Artwork belongs to its respective owners and loads from the',
+puzzles:'Puzzles',solvedL:'Solved groups',gridL:'Album covers',dlgL:'Enlarged cover',
+puzzle:(n,d)=>`Puzzle ${n}${d?', finished':''}`,by:(t,a)=>`${t} by ${a}`,mist:'Mistakes left',left:n=>`Mistakes left: ${n}`,
+ok1:'Nice one',ok2:'In the groove',ok3:'Great ear',ok4:'All four!',again4:'Already guessed',near:'One away',no:'Not a group',won:'Solved!',perfect:'Perfect game!',lost:'Out of guesses. Here are the links:',copied:'Copied',copy:'Copy your result:'},
+es:{title:'el juego de conexiones con portadas de discos',desc:'Dieciséis portadas. Cuatro conexiones ocultas. Encuéntralas todas.',
+intro:'Encuentra las conexiones entre los discos: cuatro grupos de cuatro.',
+submit:'Comprobar',shuffle:'Mezclar',clear:'Limpiar',zoom:'Ver de cerca',show:'Mostrar títulos',hide:'Ocultar títulos',share:'Copiar resultado',again:'Jugar otra vez',next:'Siguiente',close:'Cerrar',
+foot1:'Un juego gratuito hecho por fans. Las portadas pertenecen a sus respectivos dueños y se cargan desde',
+puzzles:'Partidas',solvedL:'Grupos resueltos',gridL:'Portadas',dlgL:'Portada ampliada',
+puzzle:(n,d)=>`Partida ${n}${d?', terminada':''}`,by:(t,a)=>`${t}, de ${a}`,mist:'Errores restantes',left:n=>`Errores restantes: ${n}`,
+ok1:'¡Muy bien!',ok2:'¡Vas con ritmo!',ok3:'¡Qué buen oído!',ok4:'¡Los cuatro!',again4:'Ya lo intentaste',near:'Casi: falla una',no:'No es un grupo',won:'¡Resuelto!',perfect:'¡Partida perfecta!',lost:'Sin más intentos. Estas eran las conexiones:',copied:'Copiado',copy:'Copia tu resultado:'}};
+const $=s=>document.querySelector(s),N=4,KEY='sleeves-v1',LKEY='sleeves-lang';
+// Saved choice first, then the browser's own language list. No location, no permission prompt.
+const detect=list=>list.map(l=>l.toLowerCase().split('-')[0]).find(l=>Object.hasOwn(T,l))||'en';
+const savedLang=()=>{try{return localStorage.getItem(LKEY)}catch{return null}};
+let lang=detect([savedLang(),...(navigator.languages||[navigator.language])].filter(Boolean)),msgKey='';
+const t=k=>T[lang][k];
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
+let store=load(),p=0,S,sel=[],last=null,busy=false,run=0;
+const save=()=>{store[PUZZLES[p].id]=S;try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}};
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const item=i=>PUZZLES[p].groups[i>>2].items[i%4];
+const src=(i,n=500)=>`https://coverartarchive.org/release-group/${item(i)[2]}/front-${n}`;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const say=k=>{msgKey=k;$('#msg').textContent=k?t(k):''};
+const mistakes=()=>S.guesses.filter(g=>new Set(g.map(i=>i>>2)).size>1).length;
+const over=()=>S.solved.length==N||mistakes()>=4;
+function open(n){run++;busy=false;p=n;S=store[PUZZLES[p].id]||{order:mix([...Array(16).keys()]),solved:[],guesses:[]};sel=[];last=null;say('');build();if(over())finish()}
+function build(){
+  const g=$('#grid');g.replaceChildren();
+  S.order.filter(i=>!S.solved.includes(i>>2)).forEach(i=>{
+    const [ti,a]=item(i),b=el('button','tile'),m=el('img');b.dataset.i=i;
+    m.alt='';m.onerror=()=>b.classList.add('broken');m.src=src(i);
+    b.setAttribute('aria-label',t('by')(ti,a));b.append(m,el('span','cap',`${ti} · ${a}`));b.onclick=()=>pick(i);g.append(b)});
+  const s=$('#solved');s.replaceChildren();
+  S.solved.forEach(k=>{const G=PUZZLES[p].groups[k],r=el('article','row'),u=el('ul');r.style.background=`var(--g${k})`;r.append(el('h2','',lang=='es'?G.es:G.link));
+    G.items.forEach((x,j)=>{const l=el('li'),a=el('a'),m=el('img');a.href='https://musicbrainz.org/release-group/'+x[2];a.target='_blank';a.rel='noopener';m.alt='';m.src=src(k*4+j,250);a.append(m,el('b','',x[0]),x[1]);l.append(a);u.append(l)});
+    r.append(u);s.append(r)});
+  const n=$('nav');n.replaceChildren();PUZZLES.forEach((q,k)=>{const b=el('button',store[q.id]?.over?'done':'',k+1);b.setAttribute('aria-label',t('puzzle')(k+1,store[q.id]?.over));b.setAttribute('aria-current',k==p);b.onclick=()=>open(k);n.append(b)});
+  paint()}
+function paint(){
+  document.querySelectorAll('.tile').forEach(b=>b.setAttribute('aria-pressed',sel.includes(+b.dataset.i)));
+  const left=4-mistakes(),L=$('#lives');L.replaceChildren(t('mist'));L.setAttribute('aria-label',t('left')(left));
+  for(let i=0;i<4;i++)L.append(el('span','disc'+(i<left?'':' gone')));
+  const o=over();$('#play').hidden=$('#aids').hidden=o;$('#end').hidden=!o;
+  $('#submit').disabled=sel.length!=4||busy;$('#clear').disabled=!sel.length||busy;$('#shuffle').disabled=busy;$('#zoom').disabled=last==null}
+function pick(i){if(busy||over())return;last=i;say('');if(sel.includes(i))sel=sel.filter(x=>x!=i);else if(sel.length<4)sel.push(i);paint()}
+$('#submit').onclick=()=>{
+  if(sel.length!=4||busy||over())return;
+  const g=[...sel].sort((a,b)=>a-b);if(S.guesses.some(x=>x.join()==g.join()))return say('again4');
+  S.guesses.push(g);const c=[0,0,0,0];g.forEach(i=>c[i>>2]++);const k=c.indexOf(4);
+  if(k>=0){S.solved.push(k);sel=[];last=null;say('ok'+S.solved.length);save();build()}
+  else{say(c.includes(3)?'near':'no');const G=$('#grid');G.classList.remove('shake');void G.offsetWidth;G.classList.add('shake');save();paint()}
+  if(over())finish()};
+function finish(){
+  const won=mistakes()<4;S.over=true;save();sel=[];
+  if(won){build();say(mistakes()?'won':'perfect');return}
+  say('lost');busy=true;const mine=run;
+  const step=()=>{if(mine!=run)return;const k=[0,1,2,3].find(k=>!S.solved.includes(k));if(k==null){busy=false;save();build();return}S.solved.push(k);save();build();setTimeout(step,600)};
+  build();setTimeout(step,700)}
+$('#shuffle').onclick=()=>{mix(S.order);save();build()};
+$('#clear').onclick=()=>{sel=[];say('');paint()};
+$('#titles').onclick=e=>{const on=$('#grid').classList.toggle('titles');e.target.setAttribute('aria-pressed',on);titlesLabel()};
+$('#zoom').onclick=()=>{$('#dlg img').src=src(last);$('#dlg img').alt=item(last)[0];$('#dlg').showModal()};
+$('#dlg').onclick=e=>{if(e.target.tagName!='IMG')$('#dlg').close()};
+$('#again').onclick=()=>{delete store[PUZZLES[p].id];open(p);save()};
+$('#next').onclick=()=>open((p+1)%PUZZLES.length);
+$('#share').onclick=async()=>{const out=`${NAME} #${p+1}\n`+S.guesses.map(g=>g.map(i=>['🟨','🟩','🟦','🟧'][i>>2]).join('')).join('\n');try{await navigator.clipboard.writeText(out);say('copied')}catch{prompt(t('copy'),out)}};
+const titlesLabel=()=>$('#titles').textContent=t($('#grid').classList.contains('titles')?'hide':'show');
+function translate(){
+  document.documentElement.lang=lang;document.title=`${NAME}: ${t('title')}`;$('meta[name=description]').content=t('desc');$('h1').textContent=NAME;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));titlesLabel();
+  for(const [s,k] of [['nav','puzzles'],['#solved','solvedL'],['#grid','gridL'],['#dlg','dlgL']])$(s).setAttribute('aria-label',t(k));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==lang))}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem(LKEY,lang)}catch{};translate();say(msgKey);build()});
+translate();open(0);
+</script></body></html>
