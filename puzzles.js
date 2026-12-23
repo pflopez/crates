@@ -403,9 +403,9 @@ const PUZZLES = [
       "b00fbf7c-ebaf-3ec0-91d6-5eaad124d58f"
      ],
      [
-      "Nena",
-      "Nena",
-      "4897a796-fb40-31ae-8b13-d4caf25a1fc4"
+      "Ege Bamyas\u0131",
+      "Can",
+      "a4b405a6-0577-3b77-b46d-06af1b98fbd2"
      ]
     ]
    },
@@ -1092,8 +1092,34 @@ const PUZZLES = [
   ]
  },
  {
-  "id": "music-7",
+  "id": "music-7b",
   "groups": [
+   {
+    "link": "Nu metal",
+    "es": "Nu metal",
+    "items": [
+     [
+      "Hybrid Theory",
+      "Linkin Park",
+      "b5b4bb4b-8ba5-3acf-88cb-4cae2699d8da"
+     ],
+     [
+      "Follow the Leader",
+      "Korn",
+      "e47ad139-89f6-39e8-aa84-fe84c45aeb7d"
+     ],
+     [
+      "Significant Other",
+      "Limp Bizkit",
+      "2234d0c4-5ee5-3388-8baa-49bcb23ebbbd"
+     ],
+     [
+      "Slipknot",
+      "Slipknot",
+      "5140eef4-5b5d-309c-a3aa-5c5da107b1da"
+     ]
+    ]
+   },
    {
     "link": "Artists from Compton",
     "es": "Artistas de Compton",
@@ -1169,32 +1195,6 @@ const PUZZLES = [
       "Speak No Evil",
       "Wayne Shorter",
       "eae0c18f-f2fd-3b97-8631-3f682a2f3957"
-     ]
-    ]
-   },
-   {
-    "link": "Co-produced by Brian Eno",
-    "es": "Coproducidos por Brian Eno",
-    "items": [
-     [
-      "The Joshua Tree",
-      "U2",
-      "6f3e9fa6-be7a-3de8-a2b2-2072ece8a54d"
-     ],
-     [
-      "Remain in Light",
-      "Talking Heads",
-      "f6b1b900-6108-32f0-abbd-2855af9151eb"
-     ],
-     [
-      "Laid",
-      "James",
-      "b7811239-99f8-3074-9070-f11ba624070a"
-     ],
-     [
-      "Viva la Vida or Death and All His Friends",
-      "Coldplay",
-      "a1084754-8bb5-3ebc-bbd2-6a27d48e798a"
      ]
     ]
    }
