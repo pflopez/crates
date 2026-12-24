@@ -3,24 +3,24 @@
 <title>Crates: the album cover connections game</title>
 <meta name="description" content="Sixteen album covers. Four hidden links. Find them all.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..900&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#dfe6e1;--ink:#14201b;--soft:#52615a;--line:#b3c0b8;--g0:#f5c83b;--g1:#7ecb8f;--g2:#7fb4ee;--g3:#f08a6c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.4 "Instrument Sans",sans-serif;min-height:100vh}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.4 Outfit,sans-serif;min-height:100vh}
 main{width:min(100% - 24px,620px,max(340px,100vh - 250px));margin:auto;padding:18px 0 40px}
 header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font:900 clamp(32px,8vw,50px)/.9 Anybody,sans-serif;font-stretch:150%;margin:0;letter-spacing:-.03em}
-header p{margin:14px 0;flex-basis:100%;color:var(--soft)}
+h1{font:900 clamp(42px,11vw,62px)/.9 Outfit,sans-serif;margin:0;letter-spacing:-.03em}
+header p{margin:14px 0;font-size:18px;flex-basis:100%;color:var(--soft)}
 nav{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
 #lang{display:flex}#lang button{min-width:48px;padding:0 12px}#lang button:first-child{border-radius:99px 0 0 99px;border-right:0}#lang button:last-child{border-radius:0 99px 99px 0}
 /* Easy / Hard: divider cards in a record crate. The chosen card stands taller and opens onto its puzzles. */
 #level{display:flex;align-items:end;gap:6px;flex-basis:100%;margin-top:6px;padding-left:10px;border-bottom:2px solid var(--ink)}
-#level button{font:800 17px/1 Anybody,sans-serif;font-stretch:120%;min-width:104px;padding:0 20px;border:2px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;color:var(--soft);background:#d0dad4}
+#level button{font:800 18px/1 Outfit,sans-serif;min-width:104px;padding:0 20px;border:2px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;color:var(--soft);background:#d0dad4}
 #level button:hover{color:var(--ink)}
 #level [aria-pressed=true]{position:relative;min-height:52px;margin-bottom:-2px;padding-bottom:2px;border-color:var(--ink);color:var(--ink);background:var(--paper)}
 #level [aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:4px;background:var(--paper)}
-button{font:600 15px "Instrument Sans",sans-serif;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:99px;min-height:44px;padding:0 17px;cursor:pointer}
+button{font:600 15px Outfit,sans-serif;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:99px;min-height:44px;padding:0 17px;cursor:pointer}
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,a:focus-visible{outline:3px solid #1c62d1;outline-offset:3px}
 nav button{width:44px;padding:0;border-radius:50%}
@@ -39,8 +39,9 @@ nav .done::after{content:"✓";font-size:11px;margin-left:2px}
 @keyframes sh{25%{transform:scale(.9) translateX(-6px)}75%{transform:scale(.9) translateX(6px)}}
 .row{padding:12px;border-radius:2px;animation:in .4s}
 @keyframes in{from{opacity:0;transform:translateY(12px)}}
-.row h2{font:800 19px/1.15 Anybody,sans-serif;font-stretch:115%;margin:0 0 9px}
-.row ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:12px;line-height:1.25}
+.row h2{font:800 21px/1.15 Outfit,sans-serif;margin:0 0 9px}
+.row ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:14px;line-height:1.25}
+@media(max-width:480px){.row ul{font-size:12px}}
 .row img{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:5px;background:#0002}
 .row a{color:inherit;text-decoration:none;overflow-wrap:anywhere}.row a:hover b{text-decoration:underline}.row b{display:block}
 #status{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -51,8 +52,8 @@ nav .done::after{content:"✓";font-size:11px;margin-left:2px}
 .bar{display:flex;flex-wrap:wrap;gap:8px}.bar+.bar{margin-top:8px}
 /* Level summary: one equalizer column per puzzle, four bars each. */
 #total{margin-top:20px;padding:20px;border-radius:2px;background:var(--ink);color:var(--paper);animation:in .4s}
-#total h2{font:800 19px/1.15 Anybody,sans-serif;font-stretch:115%;margin:0;outline:0}
-#total .score{font:900 clamp(56px,17vw,92px)/1 Anybody,sans-serif;font-stretch:130%;letter-spacing:-.03em;margin:8px 0 6px}#total .score small{font-size:.4em;letter-spacing:0;color:var(--line)}
+#total h2{font:800 21px/1.15 Outfit,sans-serif;margin:0;outline:0}
+#total .score{font:900 clamp(56px,17vw,92px)/1 Outfit,sans-serif;letter-spacing:-.03em;margin:8px 0 6px}#total .score small{font-size:.4em;letter-spacing:0;color:var(--line)}
 #total p{margin:0 0 14px}#total .how{margin:14px 0;font-size:13px;color:var(--line)}
 .eq{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0;text-align:center;font-size:13px;font-weight:600}
 .eq i{display:block;height:12px;margin-bottom:3px;border-radius:1px;background:#33443c}.eq .on{background:var(--g1)}.eq .full .on{background:var(--g0)}
