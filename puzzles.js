@@ -1,5 +1,5 @@
 // Each puzzle: 4 groups, easiest first, of 4 [title, artist, MusicBrainz release-group ID].
-// link = English answer, es = Spanish answer.
+// link = English answer, es = Spanish answer. level: "easy"; puzzles without one are hard.
 const PUZZLES = [
  {
   "id": "music-1b",
@@ -1092,8 +1092,941 @@ const PUZZLES = [
   ]
  },
  {
-  "id": "music-7b",
+  "id": "easy-1",
+  "level": "easy",
   "groups": [
+   {
+    "link": "Albums by The Beatles",
+    "es": "Discos de The Beatles",
+    "items": [
+     [
+      "Abbey Road",
+      "The Beatles",
+      "9162580e-5df4-32de-80cc-f45a8d8a9b1d"
+     ],
+     [
+      "Sgt. Pepper's Lonely Hearts Club Band",
+      "The Beatles",
+      "9f7a4c28-8fa2-3113-929c-c47a9f7982c3"
+     ],
+     [
+      "Revolver",
+      "The Beatles",
+      "72d15666-99a7-321e-b1f3-a3f8c09dff9f"
+     ],
+     [
+      "Let It Be",
+      "The Beatles",
+      "bff544a7-56e0-3ed6-9e0f-3b676cca9111"
+     ]
+    ]
+   },
+   {
+    "link": "Grunge",
+    "es": "Grunge",
+    "items": [
+     [
+      "Nevermind",
+      "Nirvana",
+      "1b022e01-4da6-387b-8658-8678046e4cef"
+     ],
+     [
+      "Ten",
+      "Pearl Jam",
+      "cea5d18a-1924-3cda-bebc-38933834b25d"
+     ],
+     [
+      "Dirt",
+      "Alice in Chains",
+      "92d8f0c4-8c64-3bee-bee1-812a70e77efa"
+     ],
+     [
+      "Core",
+      "Stone Temple Pilots",
+      "6ca130f1-8f1f-3aa2-8cfb-6cfda3ed5d21"
+     ]
+    ]
+   },
+   {
+    "link": "Women solo singers",
+    "es": "Cantantes solistas mujeres",
+    "items": [
+     [
+      "21",
+      "Adele",
+      "e4174758-d333-4a8e-a31f-dd0edd51518e"
+     ],
+     [
+      "1989",
+      "Taylor Swift",
+      "4d9ec1c2-58ec-48a4-aa0a-916718adead0"
+     ],
+     [
+      "The Fame",
+      "Lady Gaga",
+      "e5495719-b3ad-3eea-a533-fb70af43c23d"
+     ],
+     [
+      "Back to Black",
+      "Amy Winehouse",
+      "6eac2e57-ee50-36f8-b0c4-c4c847a2c098"
+     ]
+    ]
+   },
+   {
+    "link": "Electronic music",
+    "es": "M\u00fasica electr\u00f3nica",
+    "items": [
+     [
+      "Discovery",
+      "Daft Punk",
+      "48117b90-a16e-34ca-a514-19c702df1158"
+     ],
+     [
+      "The Fat of the Land",
+      "The Prodigy",
+      "ac9138ce-6331-3f8d-86d7-69f13e4ab4f4"
+     ],
+     [
+      "Dig Your Own Hole",
+      "The Chemical Brothers",
+      "69f4aa7f-d760-3890-bd2a-902fb9abe40b"
+     ],
+     [
+      "Play",
+      "Moby",
+      "7f6a4e72-9fee-39db-8817-63425f97a0f5"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "easy-2",
+  "level": "easy",
+  "groups": [
+   {
+    "link": "Albums by Pink Floyd",
+    "es": "Discos de Pink Floyd",
+    "items": [
+     [
+      "The Dark Side of the Moon",
+      "Pink Floyd",
+      "f5093c06-23e3-404f-aeaa-40f72885ee3a"
+     ],
+     [
+      "The Wall",
+      "Pink Floyd",
+      "f2026101-945b-3d05-9ef4-aa718fc3feef"
+     ],
+     [
+      "Wish You Were Here",
+      "Pink Floyd",
+      "1a272023-10d3-38ee-bab3-317b55fcc21d"
+     ],
+     [
+      "Animals",
+      "Pink Floyd",
+      "20c77fb4-1c9f-33c8-9d7e-c4977f11e847"
+     ]
+    ]
+   },
+   {
+    "link": "80s glam metal",
+    "es": "Glam metal de los 80",
+    "items": [
+     [
+      "Slippery When Wet",
+      "Bon Jovi",
+      "f07346e6-c889-33b8-83c8-ad987d7b14f6"
+     ],
+     [
+      "Dr. Feelgood",
+      "M\u00f6tley Cr\u00fce",
+      "2fc8cf0a-2370-3238-b4f3-0fcea1511c12"
+     ],
+     [
+      "Hysteria",
+      "Def Leppard",
+      "12fa3845-7c62-36e5-a8da-8be137155a72"
+     ],
+     [
+      "Look What the Cat Dragged In",
+      "Poison",
+      "b7737860-3f1a-35b0-b917-75c66b2ffd07"
+     ]
+    ]
+   },
+   {
+    "link": "Rock in Spanish",
+    "es": "Rock en espa\u00f1ol",
+    "items": [
+     [
+      "Canci\u00f3n animal",
+      "Soda Stereo",
+      "fdf231ee-2d2b-3238-8adc-352475606e6a"
+     ],
+     [
+      "\u00bfD\u00f3nde jugar\u00e1n los ni\u00f1os?",
+      "Man\u00e1",
+      "91115d43-88ca-385b-8e69-1ea89c7874f0"
+     ],
+     [
+      "Senderos de traici\u00f3n",
+      "H\u00e9roes del Silencio",
+      "5e0ebe19-fed7-3379-a1cd-3e038f511821"
+     ],
+     [
+      "El silencio",
+      "Caifanes",
+      "af9eec57-eef7-3091-9a1b-2ebc6fdd88da"
+     ]
+    ]
+   },
+   {
+    "link": "Jazz",
+    "es": "Jazz",
+    "items": [
+     [
+      "Kind of Blue",
+      "Miles Davis",
+      "8e8a594f-2175-38c7-a871-abb68ec363e7"
+     ],
+     [
+      "Time Out",
+      "The Dave Brubeck Quartet",
+      "035a7881-3e2c-39d2-b110-fe26a4de94e5"
+     ],
+     [
+      "Ella and Louis",
+      "Ella Fitzgerald",
+      "6a8ec885-544e-3b31-859a-a73289a01421"
+     ],
+     [
+      "Mingus Ah Um",
+      "Charles Mingus",
+      "48ec720b-2fc2-35dd-8130-5b186c4abcbc"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "easy-3",
+  "level": "easy",
+  "groups": [
+   {
+    "link": "Albums by Led Zeppelin",
+    "es": "Discos de Led Zeppelin",
+    "items": [
+     [
+      "Led Zeppelin",
+      "Led Zeppelin",
+      "0f18ec88-aa87-38a9-8a65-f03d81763560"
+     ],
+     [
+      "Led Zeppelin II",
+      "Led Zeppelin",
+      "33b4653d-006e-3cc1-8afb-386b15a6cd6e"
+     ],
+     [
+      "Houses of the Holy",
+      "Led Zeppelin",
+      "9b5006e5-b276-3a05-bcdd-8d986842320b"
+     ],
+     [
+      "Physical Graffiti",
+      "Led Zeppelin",
+      "116c9490-6af4-3827-8261-2d5b1f508fe7"
+     ]
+    ]
+   },
+   {
+    "link": "80s pop",
+    "es": "Pop de los 80",
+    "items": [
+     [
+      "Thriller",
+      "Michael Jackson",
+      "f32fab67-77dd-3937-addc-9062e28e4c37"
+     ],
+     [
+      "She's So Unusual",
+      "Cyndi Lauper",
+      "46d415e9-39b7-3978-9e3d-d9d8a32c6751"
+     ],
+     [
+      "Faith",
+      "George Michael",
+      "4e61585f-f341-3174-85cf-afad8df46fbe"
+     ],
+     [
+      "Whitney",
+      "Whitney Houston",
+      "4f5bfc50-7a41-385e-9961-3db0feaec430"
+     ]
+    ]
+   },
+   {
+    "link": "2000s indie rock",
+    "es": "Indie rock de los 2000",
+    "items": [
+     [
+      "Is This It",
+      "The Strokes",
+      "efea26d1-a016-30f6-b8e2-bc8c02336b0a"
+     ],
+     [
+      "Whatever People Say I Am, That's What I'm Not",
+      "Arctic Monkeys",
+      "6c9c4985-3628-3070-b956-b538f30c9bea"
+     ],
+     [
+      "Hot Fuss",
+      "The Killers",
+      "e8c09b4e-33ae-368b-8f70-24b4e14fb9ad"
+     ],
+     [
+      "Franz Ferdinand",
+      "Franz Ferdinand",
+      "c145ca26-2556-3780-828f-82729de51f7b"
+     ]
+    ]
+   },
+   {
+    "link": "Hip-hop",
+    "es": "Hip-hop",
+    "items": [
+     [
+      "The Marshall Mathers LP",
+      "Eminem",
+      "b0fa91c8-0996-38f1-ab84-797f58d7c4eb"
+     ],
+     [
+      "All Eyez on Me",
+      "2Pac",
+      "e2621417-9236-36b4-9f9e-376c416dc4b0"
+     ],
+     [
+      "Get Rich or Die Tryin'",
+      "50 Cent",
+      "f624ead2-e4ba-4e52-bea5-4362b1c67b14"
+     ],
+     [
+      "The Miseducation of Lauryn Hill",
+      "Lauryn Hill",
+      "8691d12c-abd8-385c-b1eb-d841190124f7"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "easy-4",
+  "level": "easy",
+  "groups": [
+   {
+    "link": "Albums by Queen",
+    "es": "Discos de Queen",
+    "items": [
+     [
+      "A Night at the Opera",
+      "Queen",
+      "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd"
+     ],
+     [
+      "News of the World",
+      "Queen",
+      "c172ea98-3a82-3254-b8ad-25a4f465ba03"
+     ],
+     [
+      "The Game",
+      "Queen",
+      "75702ddf-a46c-3cac-bace-0a466eb3c37c"
+     ],
+     [
+      "Queen II",
+      "Queen",
+      "93d91bd6-1b55-3751-bca7-8b9d33beb7ef"
+     ]
+    ]
+   },
+   {
+    "link": "Movie soundtracks",
+    "es": "Bandas sonoras de pel\u00edculas",
+    "items": [
+     [
+      "Grease",
+      "Various Artists",
+      "61cb81de-fc03-3437-8ba0-216730ff9c03"
+     ],
+     [
+      "Dirty Dancing",
+      "Various Artists",
+      "8f693eb5-d2f0-39fc-9e2f-b5b210d492fa"
+     ],
+     [
+      "The Bodyguard",
+      "Whitney Houston",
+      "95a67a17-5253-4b76-b84d-cdc0c76f547f"
+     ],
+     [
+      "Pulp Fiction",
+      "Various Artists",
+      "1703cd63-9401-33c0-87c6-50c4ba2e0ba8"
+     ]
+    ]
+   },
+   {
+    "link": "Bands from California",
+    "es": "Bandas de California",
+    "items": [
+     [
+      "Californication",
+      "Red Hot Chili Peppers",
+      "ca5dfcc3-83fb-3eee-9061-c27296b77b2c"
+     ],
+     [
+      "The Doors",
+      "The Doors",
+      "8ebffd15-06c3-3b88-a761-ec18c5513287"
+     ],
+     [
+      "Hotel California",
+      "Eagles",
+      "836f349a-0434-3e8b-a0bc-261f77a9f99c"
+     ],
+     [
+      "Pet Sounds",
+      "The Beach Boys",
+      "fdd96703-7b21-365e-bdea-38029fbeb84e"
+     ]
+    ]
+   },
+   {
+    "link": "Live albums",
+    "es": "Discos en vivo",
+    "items": [
+     [
+      "MTV Unplugged in New York",
+      "Nirvana",
+      "fb3770f6-83fb-32b7-85c4-1f522a92287e"
+     ],
+     [
+      "At Folsom Prison",
+      "Johnny Cash",
+      "6b4ea595-3378-3019-be5f-058412670791"
+     ],
+     [
+      "Live at Leeds",
+      "The Who",
+      "0ba3b960-9b4b-3191-bcc5-1e51169e5955"
+     ],
+     [
+      "Frampton Comes Alive!",
+      "Peter Frampton",
+      "cbf9819e-4a0b-35f1-9b1c-ab34764cf10c"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "easy-5",
+  "level": "easy",
+  "groups": [
+   {
+    "link": "Albums by The Rolling Stones",
+    "es": "Discos de The Rolling Stones",
+    "items": [
+     [
+      "Sticky Fingers",
+      "The Rolling Stones",
+      "4a4213d0-f224-3d51-bcca-476f61162681"
+     ],
+     [
+      "Exile on Main St.",
+      "The Rolling Stones",
+      "4838a3c9-fd2b-30a5-83eb-e32545b5d7fc"
+     ],
+     [
+      "Let It Bleed",
+      "The Rolling Stones",
+      "784c0edd-0f37-33a2-9ca5-dff87b4f999c"
+     ],
+     [
+      "Some Girls",
+      "The Rolling Stones",
+      "b44bc358-a28f-3a1f-b07e-604910f12d37"
+     ]
+    ]
+   },
+   {
+    "link": "Boy bands",
+    "es": "Boy bands",
+    "items": [
+     [
+      "Millennium",
+      "Backstreet Boys",
+      "a8fb6ac6-a659-320f-8736-87b52ad65e3a"
+     ],
+     [
+      "No Strings Attached",
+      "*NSYNC",
+      "a648d0c2-1438-33d0-87d2-5fbab3c0990a"
+     ],
+     [
+      "Up All Night",
+      "One Direction",
+      "efba7763-a237-4bba-85e7-ba94f59f8c2c"
+     ],
+     [
+      "Hangin' Tough",
+      "New Kids on the Block",
+      "6cdfe30c-1548-3206-90e3-f1442097bb42"
+     ]
+    ]
+   },
+   {
+    "link": "Heavy metal",
+    "es": "Heavy metal",
+    "items": [
+     [
+      "Ace of Spades",
+      "Mot\u00f6rhead",
+      "51d51de2-0312-4798-8529-bed2ae2581c6"
+     ],
+     [
+      "Blizzard of Ozz",
+      "Ozzy Osbourne",
+      "1c318024-66cc-32f5-8e06-b06dc511b42c"
+     ],
+     [
+      "Vulgar Display of Power",
+      "Pantera",
+      "814e0b20-6884-31c5-9d99-d215f048cfd6"
+     ],
+     [
+      "Screaming for Vengeance",
+      "Judas Priest",
+      "40f3885e-7158-3154-826d-676f2b79c6fb"
+     ]
+    ]
+   },
+   {
+    "link": "Folk",
+    "es": "Folk",
+    "items": [
+     [
+      "The Freewheelin' Bob Dylan",
+      "Bob Dylan",
+      "169b62aa-c3a5-3ed9-bed1-cc47c4bc51ad"
+     ],
+     [
+      "Blue",
+      "Joni Mitchell",
+      "42d725fb-a8b7-388c-8866-3b02789af326"
+     ],
+     [
+      "Pink Moon",
+      "Nick Drake",
+      "740ec10a-e887-38a6-a04d-fe2069c9e2a7"
+     ],
+     [
+      "Songs of Leonard Cohen",
+      "Leonard Cohen",
+      "34291a49-8df9-304e-bd39-16b11d829d5f"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "easy-6",
+  "level": "easy",
+  "groups": [
+   {
+    "link": "Albums by Radiohead",
+    "es": "Discos de Radiohead",
+    "items": [
+     [
+      "OK Computer",
+      "Radiohead",
+      "b1392450-e666-3926-a536-22c65f834433"
+     ],
+     [
+      "Kid A",
+      "Radiohead",
+      "e75c0549-ad55-39e3-8025-c72c5d4a3c5d"
+     ],
+     [
+      "In Rainbows",
+      "Radiohead",
+      "6e335887-60ba-38f0-95af-fae7774336bf"
+     ],
+     [
+      "The Bends",
+      "Radiohead",
+      "b8048f24-c026-3398-b23a-b5e50716cbc7"
+     ]
+    ]
+   },
+   {
+    "link": "Emo",
+    "es": "Emo",
+    "items": [
+     [
+      "The Black Parade",
+      "My Chemical Romance",
+      "bcba43e7-2f72-3b60-b234-577e77fd2d9e"
+     ],
+     [
+      "A Fever You Can't Sweat Out",
+      "Panic! at the Disco",
+      "4c2e4e78-6b0f-3ca1-8131-06906e5b56e9"
+     ],
+     [
+      "Bleed American",
+      "Jimmy Eat World",
+      "a92d9f5f-60a3-3e7d-a0a3-e028c29e5ca5"
+     ],
+     [
+      "Tell All Your Friends",
+      "Taking Back Sunday",
+      "ef77620a-39e5-3e9b-9c1c-f276ae31182c"
+     ]
+    ]
+   },
+   {
+    "link": "Latin pop",
+    "es": "Pop latino",
+    "items": [
+     [
+      "\u00bfD\u00f3nde est\u00e1n los ladrones?",
+      "Shakira",
+      "3197ee5d-696e-374f-8df3-042f1c0fd3a5"
+     ],
+     [
+      "Ricky Martin",
+      "Ricky Martin",
+      "d1555594-914e-33e9-b35c-077c6d500cd2"
+     ],
+     [
+      "Romance",
+      "Luis Miguel",
+      "6db57c92-e40f-36ab-9090-a51438b06e9e"
+     ],
+     [
+      "Enrique Iglesias",
+      "Enrique Iglesias",
+      "ae84d0ad-26e4-359c-a611-068080dd5b1b"
+     ]
+    ]
+   },
+   {
+    "link": "Southern rock",
+    "es": "Rock sure\u00f1o",
+    "items": [
+     [
+      "(Pronounced 'L\u0115h-'n\u00e9rd 'Skin-'n\u00e9rd)",
+      "Lynyrd Skynyrd",
+      "33446893-8c9f-30b6-aa73-d719df371430"
+     ],
+     [
+      "Brothers and Sisters",
+      "The Allman Brothers Band",
+      "e939fa86-d7bc-38a7-b6f9-d12fc3f9f22e"
+     ],
+     [
+      "Tres Hombres",
+      "ZZ Top",
+      "3aee7fe4-813e-3f04-8280-8d25f066f143"
+     ],
+     [
+      "Molly Hatchet",
+      "Molly Hatchet",
+      "bd6d88d5-c959-38aa-92e2-cbffd469a049"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "easy-7",
+  "level": "easy",
+  "groups": [
+   {
+    "link": "Albums by David Bowie",
+    "es": "Discos de David Bowie",
+    "items": [
+     [
+      "The Rise and Fall of Ziggy Stardust and the Spiders From Mars",
+      "David Bowie",
+      "6c9ae3dd-32ad-472c-96be-69d0a3536261"
+     ],
+     [
+      "Aladdin Sane",
+      "David Bowie",
+      "50f8710f-3ae6-319b-85a7-afe783f13449"
+     ],
+     [
+      "\"Heroes\"",
+      "David Bowie",
+      "1f5ef8d3-10ca-30eb-b41e-85b16987d412"
+     ],
+     [
+      "Let's Dance",
+      "David Bowie",
+      "75c2bddf-1799-3eda-b6b3-a0cf5189d8ed"
+     ]
+    ]
+   },
+   {
+    "link": "Nu metal",
+    "es": "Nu metal",
+    "items": [
+     [
+      "Meteora",
+      "Linkin Park",
+      "09474d62-17dd-3a4f-98fb-04c65f38a479"
+     ],
+     [
+      "Toxicity",
+      "System of a Down",
+      "f50fbcb4-bfcd-3784-b4c9-44f4793e66b2"
+     ],
+     [
+      "Infest",
+      "Papa Roach",
+      "0193355a-cdfb-3936-afd2-44d651eb006d"
+     ],
+     [
+      "Iowa",
+      "Slipknot",
+      "082c68eb-d993-36cf-9b32-6663cba2d052"
+     ]
+    ]
+   },
+   {
+    "link": "Guitar heroes",
+    "es": "H\u00e9roes de la guitarra",
+    "items": [
+     [
+      "Are You Experienced",
+      "The Jimi Hendrix Experience",
+      "da40e720-2097-3730-8a7f-0c2ddbff4a96"
+     ],
+     [
+      "Abraxas",
+      "Santana",
+      "43424c73-fc58-36b0-b9cf-f8b057ac0603"
+     ],
+     [
+      "Texas Flood",
+      "Stevie Ray Vaughan",
+      "ee31030f-a226-309b-b29c-3b51deb771df"
+     ],
+     [
+      "Surfing With the Alien",
+      "Joe Satriani",
+      "309938f0-e46c-3f8c-bded-07a60a198dd2"
+     ]
+    ]
+   },
+   {
+    "link": "Crooners",
+    "es": "Crooners",
+    "items": [
+     [
+      "In the Wee Small Hours",
+      "Frank Sinatra",
+      "5a5d9938-38a9-3f32-b03b-8f14f62b880a"
+     ],
+     [
+      "Love Is the Thing",
+      "Nat King Cole",
+      "708197ed-9f7f-3bac-9578-17cc4ce48ffc"
+     ],
+     [
+      "Dream With Dean",
+      "Dean Martin",
+      "1a9763d9-90a7-4a97-84e5-086e4904dc49"
+     ],
+     [
+      "It's Time",
+      "Michael Bubl\u00e9",
+      "3c8d9511-10d0-3a57-aaa3-da5ec9136bdd"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "easy-8",
+  "level": "easy",
+  "groups": [
+   {
+    "link": "Christmas albums",
+    "es": "Discos navide\u00f1os",
+    "items": [
+     [
+      "Merry Christmas",
+      "Mariah Carey",
+      "ea885664-bf25-3e52-8ce0-15a84aed4a83"
+     ],
+     [
+      "Christmas",
+      "Michael Bubl\u00e9",
+      "dd8ce39e-9a37-4905-a7d0-41ad6b05f9a7"
+     ],
+     [
+      "A Charlie Brown Christmas",
+      "Vince Guaraldi Trio",
+      "b6b1c43f-71be-4865-8472-3a55a1d9fb9b"
+     ],
+     [
+      "Wrapped in Red",
+      "Kelly Clarkson",
+      "4e9e6bb3-88da-4ef8-a897-e6da1424bda5"
+     ]
+    ]
+   },
+   {
+    "link": "Albums by U2",
+    "es": "Discos de U2",
+    "items": [
+     [
+      "The Joshua Tree",
+      "U2",
+      "6f3e9fa6-be7a-3de8-a2b2-2072ece8a54d"
+     ],
+     [
+      "Achtung Baby",
+      "U2",
+      "744c7a1b-ac79-35c4-bd92-7e2c6a24c8d8"
+     ],
+     [
+      "War",
+      "U2",
+      "c6b36664-7e60-3b3e-a24d-d096c67a11e9"
+     ],
+     [
+      "Boy",
+      "U2",
+      "53b0d89e-f856-3015-a3a6-a70e1e935fd6"
+     ]
+    ]
+   },
+   {
+    "link": "Bands with a woman singer",
+    "es": "Bandas con cantante mujer",
+    "items": [
+     [
+      "Parallel Lines",
+      "Blondie",
+      "0c1a4d70-5926-3ae8-aa25-466fe65639fe"
+     ],
+     [
+      "Tragic Kingdom",
+      "No Doubt",
+      "04b0b075-bed7-388b-b44b-cf34077ad96c"
+     ],
+     [
+      "Fallen",
+      "Evanescence",
+      "2187d248-1a3b-35d0-a4ec-bead586ff547"
+     ],
+     [
+      "Garbage",
+      "Garbage",
+      "dcad245f-9d95-3751-9e69-d50ca399b46a"
+     ]
+    ]
+   },
+   {
+    "link": "50s rock 'n' roll",
+    "es": "Rock and roll de los 50",
+    "items": [
+     [
+      "Elvis Presley",
+      "Elvis Presley",
+      "2ebeec96-6ef7-3d4d-943c-0b4a2af1d7cc"
+     ],
+     [
+      "Here's Little Richard",
+      "Little Richard",
+      "a987042b-4fe0-35bb-9cca-7ff44b1ff5b4"
+     ],
+     [
+      "Buddy Holly",
+      "Buddy Holly",
+      "01522dff-0f0a-4540-a4d3-b9d22b0c12e5"
+     ],
+     [
+      "After School Session",
+      "Chuck Berry",
+      "5afd7290-cd77-3a52-afac-01043240db5a"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "easy-9",
+  "level": "easy",
+  "groups": [
+   {
+    "link": "Albums by AC/DC",
+    "es": "Discos de AC/DC",
+    "items": [
+     [
+      "Back in Black",
+      "AC/DC",
+      "d3bc1a64-7561-3787-b680-0003aa50f8f1"
+     ],
+     [
+      "Highway to Hell",
+      "AC/DC",
+      "f85647ec-a69b-3b0a-ad04-bb6076c4dcf1"
+     ],
+     [
+      "Let There Be Rock",
+      "AC/DC",
+      "c9673ff0-15b5-394d-a5ec-3d2a27dfce83"
+     ],
+     [
+      "For Those About to Rock (We Salute You)",
+      "AC/DC",
+      "331084ff-497b-3e3a-958e-0fefdae80cb6"
+     ]
+    ]
+   },
+   {
+    "link": "Country music",
+    "es": "M\u00fasica country",
+    "items": [
+     [
+      "Come On Over",
+      "Shania Twain",
+      "45bcf3e0-a274-3bdd-9130-299a5ef780ea"
+     ],
+     [
+      "No Fences",
+      "Garth Brooks",
+      "d4377787-0d92-3902-997a-feb75f4dee2d"
+     ],
+     [
+      "Jolene",
+      "Dolly Parton",
+      "e13af55a-84e8-31d5-a4cd-f5681616235b"
+     ],
+     [
+      "The Gambler",
+      "Kenny Rogers",
+      "8c318de7-c3f5-37cd-9906-5fc38d238c40"
+     ]
+    ]
+   },
    {
     "link": "Nu metal",
     "es": "Nu metal",
@@ -1121,8 +2054,8 @@ const PUZZLES = [
     ]
    },
    {
-    "link": "Artists from Compton",
-    "es": "Artistas de Compton",
+    "link": "Hip-hop",
+    "es": "Hip-hop",
     "items": [
      [
       "Straight Outta Compton",
@@ -1145,56 +2078,114 @@ const PUZZLES = [
       "59e16e18-b446-3ccf-a67f-ca447f610ed9"
      ]
     ]
-   },
+   }
+  ]
+ },
+ {
+  "id": "easy-10",
+  "level": "easy",
+  "groups": [
    {
-    "link": "Icelandic artists",
-    "es": "Artistas islandeses",
+    "link": "Albums by Metallica",
+    "es": "Discos de Metallica",
     "items": [
      [
-      "Homogenic",
-      "Bj\u00f6rk",
-      "810272e0-aef1-3d85-b2d3-e512e87fc38c"
+      "Master of Puppets",
+      "Metallica",
+      "3d00fb45-f8ab-3436-a8e1-b4bfc4d66913"
      ],
      [
-      "\u00c1g\u00e6tis byrjun",
-      "Sigur R\u00f3s",
-      "62b427b8-1c52-34e7-b250-da2aa3e44860"
+      "Ride the Lightning",
+      "Metallica",
+      "0da580f2-6768-498f-af9d-2becaddf15e0"
      ],
      [
-      "My Head Is an Animal",
-      "Of Monsters and Men",
-      "b7ac3c3e-095e-4bcf-94f9-694ca175b79d"
+      "...And Justice for All",
+      "Metallica",
+      "67553e23-8dad-3792-b6f2-8fedd5650ff3"
      ],
      [
-      "Life's Too Good",
-      "The Sugarcubes",
-      "972b3962-49dc-3bbc-ab11-c6b8f7f0838b"
+      "Metallica",
+      "Metallica",
+      "e8f70201-8899-3f0c-9e07-5d6495bc8046"
      ]
     ]
    },
    {
-    "link": "Led by saxophone players",
-    "es": "Liderados por saxofonistas",
+    "link": "Punk",
+    "es": "Punk",
     "items": [
      [
-      "A Love Supreme",
-      "John Coltrane",
-      "77cf47ba-58cd-3f3d-a5f9-79bf89860421"
+      "Ramones",
+      "Ramones",
+      "7de1e321-4a53-3feb-b83e-f1dab88bf952"
      ],
      [
-      "Saxophone Colossus",
-      "Sonny Rollins",
-      "cf29d6a2-a18a-3bb6-a861-495148baee1f"
+      "London Calling",
+      "The Clash",
+      "8d73e45e-7ca1-3cb4-ae28-6da76196c17c"
      ],
      [
-      "The Shape of Jazz to Come",
-      "Ornette Coleman",
-      "5879cfca-e1d0-3ef4-8014-3b284832ed18"
+      "Never Mind the Bollocks, Here's the Sex Pistols",
+      "Sex Pistols",
+      "e959a4b3-6306-3c45-9df6-e7241dae9ea3"
      ],
      [
-      "Speak No Evil",
-      "Wayne Shorter",
-      "eae0c18f-f2fd-3b97-8631-3f682a2f3957"
+      "Dookie",
+      "Green Day",
+      "314cffd4-daa5-3337-85e5-e54165a96113"
+     ]
+    ]
+   },
+   {
+    "link": "Britpop",
+    "es": "Britpop",
+    "items": [
+     [
+      "(What's the Story) Morning Glory?",
+      "Oasis",
+      "cc7e6348-cc55-31fa-aeb2-748a46a81cb3"
+     ],
+     [
+      "Parklife",
+      "Blur",
+      "67461c8e-d864-3910-9bf4-39e44357aac9"
+     ],
+     [
+      "Different Class",
+      "Pulp",
+      "88f69eab-8f07-343b-847c-b944ad33dfcf"
+     ],
+     [
+      "Urban Hymns",
+      "The Verve",
+      "3dd0c8e4-af53-3605-9c20-f27c7635fb60"
+     ]
+    ]
+   },
+   {
+    "link": "Disco",
+    "es": "M\u00fasica disco",
+    "items": [
+     [
+      "C'est Chic",
+      "Chic",
+      "db46b19c-0e97-30de-ba53-7e823104d14a"
+     ],
+     [
+      "Bad Girls",
+      "Donna Summer",
+      "f7568cc7-4c09-3a47-abbc-593e7aaac7d6"
+     ],
+     [
+      "Saturday Night Fever",
+      "Various Artists",
+      "6e9a06a8-c8bb-3ea9-877a-417e74bb1c2e"
+     ],
+     [
+      "Love Tracks",
+      "Gloria Gaynor",
+      "73c7828a-8549-3447-96cf-777be057829e"
      ]
     ]
    }

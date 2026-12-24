@@ -14,6 +14,11 @@ h1{font:900 clamp(32px,8vw,50px)/.9 Anybody,sans-serif;font-stretch:150%;margin:
 header p{margin:14px 0;flex-basis:100%;color:var(--soft)}
 nav{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
 #lang{display:flex}#lang button{min-width:48px;padding:0 12px}#lang button:first-child{border-radius:99px 0 0 99px;border-right:0}#lang button:last-child{border-radius:0 99px 99px 0}
+/* Easy / Hard: divider cards in a record crate. The chosen card stands taller and opens onto its puzzles. */
+#level{display:flex;align-items:end;gap:6px;flex-basis:100%;margin-top:6px;padding-left:10px;border-bottom:2px solid var(--ink)}
+#level button{font:800 17px/1 Anybody,sans-serif;font-stretch:120%;min-width:104px;padding:0 20px;border:2px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;color:var(--soft);background:#d0dad4}
+#level button:hover{color:var(--ink)}
+#level [aria-pressed=true]{min-height:53px;margin-bottom:-3px;padding-bottom:3px;border-color:var(--ink);color:var(--ink);background:var(--paper)}
 button{font:600 15px "Instrument Sans",sans-serif;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:99px;min-height:44px;padding:0 17px;cursor:pointer}
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,a:focus-visible{outline:3px solid #1c62d1;outline-offset:3px}
@@ -50,7 +55,7 @@ dialog{border:0;padding:14px;background:var(--paper);color:var(--ink);width:min(
 dialog::backdrop{background:#14201bcc}dialog img{width:100%;aspect-ratio:1;object-fit:contain;display:block;margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<header><h1>Crates</h1><div id="lang" role="group" aria-label="Language / Idioma"><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="es" lang="es" aria-label="Español">ES</button></div><nav></nav><p data-t="intro"></p></header>
+<header><h1>Crates</h1><div id="lang" role="group" aria-label="Language / Idioma"><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="es" lang="es" aria-label="Español">ES</button></div><div id="level" role="group"><button data-level="easy" data-t="easy"></button><button data-level="hard" data-t="hard"></button></div><nav></nav><p data-t="intro"></p></header>
 <section id="solved"></section><section id="grid"></section>
 <div id="status"><span id="msg" role="status"></span><span id="lives"></span></div>
 <div class="bar" id="play"><button class="primary" id="submit" data-t="submit"></button><button id="shuffle" data-t="shuffle"></button><button id="clear" data-t="clear"></button></div>
@@ -65,33 +70,38 @@ en:{title:'the album cover connections game',desc:'Sixteen album covers. Four hi
 intro:'Find the connections between the albums: four groups of four.',
 submit:'Submit',shuffle:'Shuffle',clear:'Deselect',zoom:'Look closer',show:'Show titles',hide:'Hide titles',share:'Copy result',again:'Play again',next:'Next puzzle',close:'Close',
 foot1:'Artwork belongs to its respective owners and loads from the',
-puzzles:'Puzzles',solvedL:'Solved groups',gridL:'Album covers',dlgL:'Enlarged cover',
+puzzles:'Puzzles',easy:'Easy',hard:'Hard',levelL:'Difficulty',solvedL:'Solved groups',gridL:'Album covers',dlgL:'Enlarged cover',
 puzzle:(n,d)=>`Puzzle ${n}${d?', finished':''}`,by:(t,a)=>`${t} by ${a}`,mist:'Mistakes left',left:n=>`Mistakes left: ${n}`,
 ok1:'Nice one',ok2:'In the groove',ok3:'Great ear',ok4:'All four!',again4:'Already guessed',near:'One away',no:'Not a group',won:'Solved!',perfect:'Perfect game!',lost:'Out of guesses. Here are the links:',copied:'Copied',copy:'Copy your result:'},
 es:{title:'el juego de conexiones con portadas de discos',desc:'Dieciséis portadas. Cuatro conexiones ocultas. Encuéntralas todas.',
 intro:'Encuentra las conexiones entre los discos: cuatro grupos de cuatro.',
 submit:'Comprobar',shuffle:'Mezclar',clear:'Limpiar',zoom:'Ver de cerca',show:'Mostrar títulos',hide:'Ocultar títulos',share:'Copiar resultado',again:'Jugar otra vez',next:'Siguiente',close:'Cerrar',
 foot1:'Las portadas pertenecen a sus respectivos dueños y se cargan desde',
-puzzles:'Partidas',solvedL:'Grupos resueltos',gridL:'Portadas',dlgL:'Portada ampliada',
+puzzles:'Partidas',easy:'Fácil',hard:'Difícil',levelL:'Dificultad',solvedL:'Grupos resueltos',gridL:'Portadas',dlgL:'Portada ampliada',
 puzzle:(n,d)=>`Partida ${n}${d?', terminada':''}`,by:(t,a)=>`${t}, de ${a}`,mist:'Errores restantes',left:n=>`Errores restantes: ${n}`,
 ok1:'¡Muy bien!',ok2:'¡Vas con ritmo!',ok3:'¡Qué buen oído!',ok4:'¡Los cuatro!',again4:'Ya lo intentaste',near:'Casi: falla una',no:'No es un grupo',won:'¡Resuelto!',perfect:'¡Partida perfecta!',lost:'Sin más intentos. Estas eran las conexiones:',copied:'Copiado',copy:'Copia tu resultado:'}};
-const $=s=>document.querySelector(s),N=4,KEY='sleeves-v1',LKEY='sleeves-lang';
+const $=s=>document.querySelector(s),N=4,KEY='sleeves-v1',LKEY='sleeves-lang',DKEY='crates-level';
 // Saved choice first, then the browser's own language list. No location, no permission prompt.
 const detect=list=>list.map(l=>l.toLowerCase().split('-')[0]).find(l=>Object.hasOwn(T,l))||'en';
 const savedLang=()=>{try{return localStorage.getItem(LKEY)}catch{return null}};
 let lang=detect([savedLang(),...(navigator.languages||[navigator.language])].filter(Boolean)),msgKey='';
 const t=k=>T[lang][k];
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
-let store=load(),p=0,S,sel=[],last=null,busy=false,run=0;
-const save=()=>{store[PUZZLES[p].id]=S;try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}};
+let store=load();
+// Puzzles without a level are hard. Everyone starts on easy until they pick a level.
+const inLevel=l=>PUZZLES.filter(q=>(q.level||'hard')==l);
+const savedLevel=()=>{try{return localStorage.getItem(DKEY)}catch{return null}};
+let level=savedLevel()=='hard'?'hard':'easy',LIST=inLevel(level);
+let p=0,S,sel=[],last=null,busy=false,run=0;
+const save=()=>{store[LIST[p].id]=S;try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}};
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const item=i=>PUZZLES[p].groups[i>>2].items[i%4];
+const item=i=>LIST[p].groups[i>>2].items[i%4];
 const src=(i,n=500)=>`https://coverartarchive.org/release-group/${item(i)[2]}/front-${n}`;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const say=k=>{msgKey=k;$('#msg').textContent=k?t(k):''};
 const mistakes=()=>S.guesses.filter(g=>new Set(g.map(i=>i>>2)).size>1).length;
 const over=()=>S.solved.length==N||mistakes()>=4;
-function open(n){run++;busy=false;p=n;S=store[PUZZLES[p].id]||{order:mix([...Array(16).keys()]),solved:[],guesses:[]};sel=[];last=null;say('');build();if(over())finish()}
+function open(n){run++;busy=false;p=n;S=store[LIST[p].id]||{order:mix([...Array(16).keys()]),solved:[],guesses:[]};sel=[];last=null;say('');build();if(over())finish()}
 function build(){
   const g=$('#grid');g.replaceChildren();
   S.order.filter(i=>!S.solved.includes(i>>2)).forEach(i=>{
@@ -99,10 +109,10 @@ function build(){
     m.alt='';m.onerror=()=>b.classList.add('broken');m.src=src(i);
     b.setAttribute('aria-label',t('by')(ti,a));b.append(m,el('span','cap',`${ti} · ${a}`));b.onclick=()=>pick(i);g.append(b)});
   const s=$('#solved');s.replaceChildren();
-  S.solved.forEach(k=>{const G=PUZZLES[p].groups[k],r=el('article','row'),u=el('ul');r.style.background=`var(--g${k})`;r.append(el('h2','',lang=='es'?G.es:G.link));
+  S.solved.forEach(k=>{const G=LIST[p].groups[k],r=el('article','row'),u=el('ul');r.style.background=`var(--g${k})`;r.append(el('h2','',lang=='es'?G.es:G.link));
     G.items.forEach((x,j)=>{const l=el('li'),a=el('a'),m=el('img');a.href='https://musicbrainz.org/release-group/'+x[2];a.target='_blank';a.rel='noopener';m.alt='';m.src=src(k*4+j,250);a.append(m,el('b','',x[0]),x[1]);l.append(a);u.append(l)});
     r.append(u);s.append(r)});
-  const n=$('nav');n.replaceChildren();PUZZLES.forEach((q,k)=>{const b=el('button',store[q.id]?.over?'done':'',k+1);b.setAttribute('aria-label',t('puzzle')(k+1,store[q.id]?.over));b.setAttribute('aria-current',k==p);b.onclick=()=>open(k);n.append(b)});
+  const n=$('nav');n.replaceChildren();LIST.forEach((q,k)=>{const b=el('button',store[q.id]?.over?'done':'',k+1);b.setAttribute('aria-label',t('puzzle')(k+1,store[q.id]?.over));b.setAttribute('aria-current',k==p);b.onclick=()=>open(k);n.append(b)});
   paint()}
 function paint(){
   document.querySelectorAll('.tile').forEach(b=>b.setAttribute('aria-pressed',sel.includes(+b.dataset.i)));
@@ -129,15 +139,17 @@ $('#clear').onclick=()=>{sel=[];say('');paint()};
 $('#titles').onclick=e=>{const on=$('#grid').classList.toggle('titles');e.target.setAttribute('aria-pressed',on);titlesLabel()};
 $('#zoom').onclick=()=>{$('#dlg img').src=src(last);$('#dlg img').alt=item(last)[0];$('#dlg').showModal()};
 $('#dlg').onclick=e=>{if(e.target.tagName!='IMG')$('#dlg').close()};
-$('#again').onclick=()=>{delete store[PUZZLES[p].id];open(p);save()};
-$('#next').onclick=()=>open((p+1)%PUZZLES.length);
-$('#share').onclick=async()=>{const out=`${NAME} #${p+1}\n`+S.guesses.map(g=>g.map(i=>['🟨','🟩','🟦','🟧'][i>>2]).join('')).join('\n');try{await navigator.clipboard.writeText(out);say('copied')}catch{prompt(t('copy'),out)}};
+$('#again').onclick=()=>{delete store[LIST[p].id];open(p);save()};
+$('#next').onclick=()=>open((p+1)%LIST.length);
+$('#share').onclick=async()=>{const out=`${NAME} ${t(level)} #${p+1}\n`+S.guesses.map(g=>g.map(i=>['🟨','🟩','🟦','🟧'][i>>2]).join('')).join('\n');try{await navigator.clipboard.writeText(out);say('copied')}catch{prompt(t('copy'),out)}};
 const titlesLabel=()=>$('#titles').textContent=t($('#grid').classList.contains('titles')?'hide':'show');
 function translate(){
   document.documentElement.lang=lang;document.title=`${NAME}: ${t('title')}`;$('meta[name=description]').content=t('desc');$('h1').textContent=NAME;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));titlesLabel();
-  for(const [s,k] of [['nav','puzzles'],['#solved','solvedL'],['#grid','gridL'],['#dlg','dlgL']])$(s).setAttribute('aria-label',t(k));
+  for(const [s,k] of [['nav','puzzles'],['#solved','solvedL'],['#grid','gridL'],['#dlg','dlgL'],['#level','levelL']])$(s).setAttribute('aria-label',t(k));
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==lang))}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem(LKEY,lang)}catch{};translate();say(msgKey);build()});
-translate();open(0);
+const showLevel=()=>document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level==level));
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{if(b.dataset.level==level)return;level=b.dataset.level;LIST=inLevel(level);try{localStorage.setItem(DKEY,level)}catch{};showLevel();open(0)});
+translate();showLevel();open(0);
 </script></body></html>
