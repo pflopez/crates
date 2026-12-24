@@ -18,7 +18,8 @@ nav{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
 #level{display:flex;align-items:end;gap:6px;flex-basis:100%;margin-top:6px;padding-left:10px;border-bottom:2px solid var(--ink)}
 #level button{font:800 17px/1 Anybody,sans-serif;font-stretch:120%;min-width:104px;padding:0 20px;border:2px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;color:var(--soft);background:#d0dad4}
 #level button:hover{color:var(--ink)}
-#level [aria-pressed=true]{min-height:53px;margin-bottom:-3px;padding-bottom:3px;border-color:var(--ink);color:var(--ink);background:var(--paper)}
+#level [aria-pressed=true]{position:relative;min-height:52px;margin-bottom:-2px;padding-bottom:2px;border-color:var(--ink);color:var(--ink);background:var(--paper)}
+#level [aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:4px;background:var(--paper)}
 button{font:600 15px "Instrument Sans",sans-serif;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:99px;min-height:44px;padding:0 17px;cursor:pointer}
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,a:focus-visible{outline:3px solid #1c62d1;outline-offset:3px}
@@ -48,6 +49,14 @@ nav .done::after{content:"✓";font-size:11px;margin-left:2px}
 .disc{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,var(--paper) 0 2px,var(--g3) 2px 5px,var(--ink) 5.5px);transition:.3s}
 .disc.gone{background:none;border:1.5px dashed var(--soft)}
 .bar{display:flex;flex-wrap:wrap;gap:8px}.bar+.bar{margin-top:8px}
+/* Level summary: one equalizer column per puzzle, four bars each. */
+#total{margin-top:20px;padding:20px;border-radius:2px;background:var(--ink);color:var(--paper);animation:in .4s}
+#total h2{font:800 19px/1.15 Anybody,sans-serif;font-stretch:115%;margin:0;outline:0}
+#total .score{font:900 clamp(56px,17vw,92px)/1 Anybody,sans-serif;font-stretch:130%;letter-spacing:-.03em;margin:8px 0 6px}#total .score small{font-size:.4em;letter-spacing:0;color:var(--line)}
+#total p{margin:0 0 14px}#total .how{margin:14px 0;font-size:13px;color:var(--line)}
+.eq{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0;text-align:center;font-size:13px;font-weight:600}
+.eq i{display:block;height:12px;margin-bottom:3px;border-radius:1px;background:#33443c}.eq .on{background:var(--g1)}.eq .full .on{background:var(--g0)}
+#total button{border-color:var(--paper)}#total .primary{background:var(--paper);color:var(--ink)}#total button:focus-visible{outline-color:var(--g2)}
 [hidden]{display:none!important}
 footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 footer a{color:inherit}
@@ -61,6 +70,7 @@ dialog::backdrop{background:#14201bcc}dialog img{width:100%;aspect-ratio:1;objec
 <div class="bar" id="play"><button class="primary" id="submit" data-t="submit"></button><button id="shuffle" data-t="shuffle"></button><button id="clear" data-t="clear"></button></div>
 <div class="bar" id="aids"><button id="zoom" data-t="zoom"></button><button id="titles" class="opt" aria-pressed="false"></button></div>
 <div class="bar" id="end" hidden><button class="primary" id="share" data-t="share"></button><button id="again" data-t="again"></button><button id="next" data-t="next"></button></div>
+<section id="total" hidden></section>
 <footer><span data-t="foot1"></span> <a href="https://coverartarchive.org">Cover Art Archive</a>.</footer>
 </main><dialog id="dlg"><img alt=""><button class="primary" data-t="close"></button></dialog>
 <script src="puzzles.js"></script><script>
@@ -72,14 +82,16 @@ submit:'Submit',shuffle:'Shuffle',clear:'Deselect',zoom:'Look closer',show:'Show
 foot1:'Artwork belongs to its respective owners and loads from the',
 puzzles:'Puzzles',easy:'Easy',hard:'Hard',levelL:'Difficulty',solvedL:'Solved groups',gridL:'Album covers',dlgL:'Enlarged cover',
 puzzle:(n,d)=>`Puzzle ${n}${d?', finished':''}`,by:(t,a)=>`${t} by ${a}`,mist:'Mistakes left',left:n=>`Mistakes left: ${n}`,
-ok1:'Nice one',ok2:'In the groove',ok3:'Great ear',ok4:'All four!',again4:'Already guessed',near:'One away',no:'Not a group',won:'Solved!',perfect:'Perfect game!',lost:'Out of guesses. Here are the links:',copied:'Copied',copy:'Copy your result:'},
+ok1:'Nice one',ok2:'In the groove',ok3:'Great ear',ok4:'All four!',again4:'Already guessed',near:'One away',no:'Not a group',won:'Solved!',perfect:'Perfect game!',lost:'Out of guesses. Here are the links:',copied:'Copied',copy:'Copy your result:',
+total:l=>`${l}: final score`,stats:(s,n,f,m)=>`${s} of ${n} solved, ${f} perfect, ${m} ${m==1?'mistake':'mistakes'}`,how:'A solved puzzle is worth 4 points, minus 1 for each mistake.',pts:(n,x)=>`Puzzle ${n}: ${x} of 4 points`,shareT:'Copy score',reset:'Start over',sure:n=>`Clear all ${n} puzzles?`,play:l=>`Play ${l}`},
 es:{title:'el juego de conexiones con portadas de discos',desc:'Dieciséis portadas. Cuatro conexiones ocultas. Encuéntralas todas.',
 intro:'Encuentra las conexiones entre los discos: cuatro grupos de cuatro.',
 submit:'Comprobar',shuffle:'Mezclar',clear:'Limpiar',zoom:'Ver de cerca',show:'Mostrar títulos',hide:'Ocultar títulos',share:'Copiar resultado',again:'Jugar otra vez',next:'Siguiente',close:'Cerrar',
 foot1:'Las portadas pertenecen a sus respectivos dueños y se cargan desde',
 puzzles:'Partidas',easy:'Fácil',hard:'Difícil',levelL:'Dificultad',solvedL:'Grupos resueltos',gridL:'Portadas',dlgL:'Portada ampliada',
 puzzle:(n,d)=>`Partida ${n}${d?', terminada':''}`,by:(t,a)=>`${t}, de ${a}`,mist:'Errores restantes',left:n=>`Errores restantes: ${n}`,
-ok1:'¡Muy bien!',ok2:'¡Vas con ritmo!',ok3:'¡Qué buen oído!',ok4:'¡Los cuatro!',again4:'Ya lo intentaste',near:'Casi: falla una',no:'No es un grupo',won:'¡Resuelto!',perfect:'¡Partida perfecta!',lost:'Sin más intentos. Estas eran las conexiones:',copied:'Copiado',copy:'Copia tu resultado:'}};
+ok1:'¡Muy bien!',ok2:'¡Vas con ritmo!',ok3:'¡Qué buen oído!',ok4:'¡Los cuatro!',again4:'Ya lo intentaste',near:'Casi: falla una',no:'No es un grupo',won:'¡Resuelto!',perfect:'¡Partida perfecta!',lost:'Sin más intentos. Estas eran las conexiones:',copied:'Copiado',copy:'Copia tu resultado:',
+total:l=>`${l}: puntuación final`,stats:(s,n,f,m)=>`${s} de ${n} resueltas, ${f} ${f==1?'perfecta':'perfectas'}, ${m} ${m==1?'error':'errores'}`,how:'Cada partida resuelta vale 4 puntos, menos 1 por cada error.',pts:(n,x)=>`Partida ${n}: ${x} de 4 puntos`,shareT:'Copiar puntuación',reset:'Empezar de nuevo',sure:n=>`¿Borrar las ${n} partidas?`,play:l=>`Jugar en ${l}`}};
 const $=s=>document.querySelector(s),N=4,KEY='sleeves-v1',LKEY='sleeves-lang',DKEY='crates-level';
 // Saved choice first, then the browser's own language list. No location, no permission prompt.
 const detect=list=>list.map(l=>l.toLowerCase().split('-')[0]).find(l=>Object.hasOwn(T,l))||'en';
@@ -92,16 +104,17 @@ let store=load();
 const inLevel=l=>PUZZLES.filter(q=>(q.level||'hard')==l);
 const savedLevel=()=>{try{return localStorage.getItem(DKEY)}catch{return null}};
 let level=savedLevel()=='hard'?'hard':'easy',LIST=inLevel(level);
-let p=0,S,sel=[],last=null,busy=false,run=0;
+let p=0,S,sel=[],last=null,busy=false,run=0,fresh=false;
 const save=()=>{store[LIST[p].id]=S;try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}};
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const item=i=>LIST[p].groups[i>>2].items[i%4];
 const src=(i,n=500)=>`https://coverartarchive.org/release-group/${item(i)[2]}/front-${n}`;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const say=k=>{msgKey=k;$('#msg').textContent=k?t(k):''};
-const mistakes=()=>S.guesses.filter(g=>new Set(g.map(i=>i>>2)).size>1).length;
+const mistakes=(s=S)=>s.guesses.filter(g=>new Set(g.map(i=>i>>2)).size>1).length;
 const over=()=>S.solved.length==N||mistakes()>=4;
-function open(n){run++;busy=false;p=n;S=store[LIST[p].id]||{order:mix([...Array(16).keys()]),solved:[],guesses:[]};sel=[];last=null;say('');build();if(over())finish()}
+// show: also scroll to the level total if it is already complete (page load, level switch).
+function open(n,show=false){run++;busy=false;fresh=show;p=n;S=store[LIST[p].id]||{order:mix([...Array(16).keys()]),solved:[],guesses:[]};sel=[];last=null;say('');if(over())finish();else build()}
 function build(){
   const g=$('#grid');g.replaceChildren();
   S.order.filter(i=>!S.solved.includes(i>>2)).forEach(i=>{
@@ -113,7 +126,24 @@ function build(){
     G.items.forEach((x,j)=>{const l=el('li'),a=el('a'),m=el('img');a.href='https://musicbrainz.org/release-group/'+x[2];a.target='_blank';a.rel='noopener';m.alt='';m.src=src(k*4+j,250);a.append(m,el('b','',x[0]),x[1]);l.append(a);u.append(l)});
     r.append(u);s.append(r)});
   const n=$('nav');n.replaceChildren();LIST.forEach((q,k)=>{const b=el('button',store[q.id]?.over?'done':'',k+1);b.setAttribute('aria-label',t('puzzle')(k+1,store[q.id]?.over));b.setAttribute('aria-current',k==p);b.onclick=()=>open(k);n.append(b)});
-  paint()}
+  paint();total()}
+// Shown once every puzzle in the level is finished (and any reveal of the answers has ended).
+function total(){
+  const T$=$('#total'),done=!busy&&LIST.every(q=>store[q.id]?.over);T$.hidden=!done;T$.replaceChildren();if(!done)return;
+  const m=LIST.map(q=>mistakes(store[q.id])),pts=m.map(x=>4-x),sum=pts.reduce((a,b)=>a+b),max=LIST.length*4,other=level=='easy'?'hard':'easy';
+  const h=el('h2','',t('total')(t(level))),sc=el('div','score',sum),eq=el('ol','eq'),bar=el('div','bar'),cp=el('button','primary',t('shareT')),go=el('button','',t('play')(t(other)));
+  h.tabIndex=-1;sc.append(el('small','','/'+max));
+  pts.forEach((x,k)=>{const l=el('li',x==4?'full':'');l.setAttribute('aria-label',t('pts')(k+1,x));for(let i=4;i>0;i--)l.append(el('i',i<=x?'on':''));l.append(k+1);eq.append(l)});
+  cp.onclick=async()=>{const out=`${NAME} ${t(level)}: ${sum}/${max}\n`+pts.map(x=>x==4?'🟨':x?'🟩':'⬛').join('');try{await navigator.clipboard.writeText(out);cp.textContent=t('copied')}catch{prompt(t('copy'),out)}};
+  go.onclick=()=>{scrollTo(0,0);$(`[data-level=${other}]`).click()};
+  // Clears this level only. The first click asks, the second one clears.
+  const re=el('button','',t('reset'));let armed=false;
+  re.onblur=()=>{armed=false;re.textContent=t('reset')};
+  re.onclick=()=>{if(!armed){armed=true;re.focus();re.textContent=t('sure')(LIST.length);return}
+    LIST.forEach(q=>delete store[q.id]);scrollTo(0,0);open(0);save()};
+  bar.append(cp,re,go);T$.append(h,sc,el('p','',t('stats')(pts.filter(x=>x).length,LIST.length,pts.filter(x=>x==4).length,m.reduce((a,b)=>a+b))),eq,el('p','how',t('how')),bar);
+  if(fresh){fresh=false;h.focus({preventScroll:true});
+    setTimeout(()=>T$.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),80)}}
 function paint(){
   document.querySelectorAll('.tile').forEach(b=>b.setAttribute('aria-pressed',sel.includes(+b.dataset.i)));
   const left=4-mistakes(),L=$('#lives');L.replaceChildren(t('mist'));L.setAttribute('aria-label',t('left')(left));
@@ -127,11 +157,12 @@ $('#submit').onclick=()=>{
   S.guesses.push(g);const c=[0,0,0,0];g.forEach(i=>c[i>>2]++);const k=c.indexOf(4);
   if(k>=0){S.solved.push(k);sel=[];last=null;say('ok'+S.solved.length);save();build()}
   else{say(c.includes(3)?'near':'no');const G=$('#grid');G.classList.remove('shake');void G.offsetWidth;G.classList.add('shake');save();paint()}
-  if(over())finish()};
+  if(over()){fresh=true;finish()}};
 function finish(){
   const won=mistakes()<4;S.over=true;save();sel=[];
   if(won){build();say(mistakes()?'won':'perfect');return}
-  say('lost');busy=true;const mine=run;
+  say('lost');if(S.solved.length==N){build();return}
+  busy=true;const mine=run;
   const step=()=>{if(mine!=run)return;const k=[0,1,2,3].find(k=>!S.solved.includes(k));if(k==null){busy=false;save();build();return}S.solved.push(k);save();build();setTimeout(step,600)};
   build();setTimeout(step,700)}
 $('#shuffle').onclick=()=>{mix(S.order);save();build()};
@@ -150,6 +181,6 @@ function translate(){
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==lang))}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem(LKEY,lang)}catch{};translate();say(msgKey);build()});
 const showLevel=()=>document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level==level));
-document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{if(b.dataset.level==level)return;level=b.dataset.level;LIST=inLevel(level);try{localStorage.setItem(DKEY,level)}catch{};showLevel();open(0)});
-translate();showLevel();open(0);
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{if(b.dataset.level==level)return;level=b.dataset.level;LIST=inLevel(level);try{localStorage.setItem(DKEY,level)}catch{};showLevel();open(0,true)});
+translate();showLevel();if(LIST.every(q=>store[q.id]?.over))history.scrollRestoration='manual';open(0,true);
 </script></body></html>

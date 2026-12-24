@@ -1092,32 +1092,32 @@ const PUZZLES = [
   ]
  },
  {
-  "id": "easy-1",
+  "id": "easy-1b",
   "level": "easy",
   "groups": [
    {
-    "link": "Albums by The Beatles",
-    "es": "Discos de The Beatles",
+    "link": "60s British rock",
+    "es": "Rock brit\u00e1nico de los 60",
     "items": [
+     [
+      "My Generation",
+      "The Who",
+      "00c3da9f-309b-3f78-ba23-6a753fd6313d"
+     ],
      [
       "Abbey Road",
       "The Beatles",
       "9162580e-5df4-32de-80cc-f45a8d8a9b1d"
      ],
      [
-      "Sgt. Pepper's Lonely Hearts Club Band",
-      "The Beatles",
-      "9f7a4c28-8fa2-3113-929c-c47a9f7982c3"
+      "Let It Bleed",
+      "The Rolling Stones",
+      "784c0edd-0f37-33a2-9ca5-dff87b4f999c"
      ],
      [
-      "Revolver",
-      "The Beatles",
-      "72d15666-99a7-321e-b1f3-a3f8c09dff9f"
-     ],
-     [
-      "Let It Be",
-      "The Beatles",
-      "bff544a7-56e0-3ed6-9e0f-3b676cca9111"
+      "The Kinks Are the Village Green Preservation Society",
+      "The Kinks",
+      "4516a30e-939c-3b2b-a8ea-f94ae418d3a6"
      ]
     ]
    },
@@ -1202,12 +1202,12 @@ const PUZZLES = [
   ]
  },
  {
-  "id": "easy-2",
+  "id": "easy-2b",
   "level": "easy",
   "groups": [
    {
-    "link": "Albums by Pink Floyd",
-    "es": "Discos de Pink Floyd",
+    "link": "Prog rock",
+    "es": "Rock progresivo",
     "items": [
      [
       "The Dark Side of the Moon",
@@ -1215,19 +1215,19 @@ const PUZZLES = [
       "f5093c06-23e3-404f-aeaa-40f72885ee3a"
      ],
      [
-      "The Wall",
-      "Pink Floyd",
-      "f2026101-945b-3d05-9ef4-aa718fc3feef"
+      "In the Court of the Crimson King",
+      "King Crimson",
+      "a50636b5-5233-3329-a7f3-dba3d0e00ef7"
      ],
      [
-      "Wish You Were Here",
-      "Pink Floyd",
-      "1a272023-10d3-38ee-bab3-317b55fcc21d"
+      "Moving Pictures",
+      "Rush",
+      "40e30dc1-55ac-33e1-85d3-1f1508140bfc"
      ],
      [
-      "Animals",
-      "Pink Floyd",
-      "20c77fb4-1c9f-33c8-9d7e-c4977f11e847"
+      "Aqualung",
+      "Jethro Tull",
+      "204cc47e-2e1a-3877-8e1e-d14bfffd19aa"
      ]
     ]
    },
@@ -1312,32 +1312,32 @@ const PUZZLES = [
   ]
  },
  {
-  "id": "easy-3",
+  "id": "easy-3b",
   "level": "easy",
   "groups": [
    {
-    "link": "Albums by Led Zeppelin",
-    "es": "Discos de Led Zeppelin",
+    "link": "70s hard rock",
+    "es": "Hard rock de los 70",
     "items": [
-     [
-      "Led Zeppelin",
-      "Led Zeppelin",
-      "0f18ec88-aa87-38a9-8a65-f03d81763560"
-     ],
-     [
-      "Led Zeppelin II",
-      "Led Zeppelin",
-      "33b4653d-006e-3cc1-8afb-386b15a6cd6e"
-     ],
-     [
-      "Houses of the Holy",
-      "Led Zeppelin",
-      "9b5006e5-b276-3a05-bcdd-8d986842320b"
-     ],
      [
       "Physical Graffiti",
       "Led Zeppelin",
       "116c9490-6af4-3827-8261-2d5b1f508fe7"
+     ],
+     [
+      "Toys in the Attic",
+      "Aerosmith",
+      "d03bb6b1-d7b4-38ea-974e-847cbb31dca4"
+     ],
+     [
+      "Machine Head",
+      "Deep Purple",
+      "d00243c5-adcf-3018-9aa7-1957d7a5a774"
+     ],
+     [
+      "Van Halen",
+      "Van Halen",
+      "43a0e8b5-6059-397f-81e6-b8df5a648496"
      ]
     ]
    },
@@ -1422,32 +1422,32 @@ const PUZZLES = [
   ]
  },
  {
-  "id": "easy-4",
+  "id": "easy-4b",
   "level": "easy",
   "groups": [
    {
-    "link": "Albums by Queen",
-    "es": "Discos de Queen",
+    "link": "New wave",
+    "es": "New wave",
     "items": [
      [
-      "A Night at the Opera",
-      "Queen",
-      "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd"
+      "Rio",
+      "Duran Duran",
+      "3c638420-8208-3c01-b723-f061b10e3f3a"
      ],
      [
-      "News of the World",
-      "Queen",
-      "c172ea98-3a82-3254-b8ad-25a4f465ba03"
+      "The Cars",
+      "The Cars",
+      "36172f3d-9b55-37f1-9fd4-0cbd2f3af0ce"
      ],
      [
-      "The Game",
-      "Queen",
-      "75702ddf-a46c-3cac-bace-0a466eb3c37c"
+      "Remain in Light",
+      "Talking Heads",
+      "f6b1b900-6108-32f0-abbd-2855af9151eb"
      ],
      [
-      "Queen II",
-      "Queen",
-      "93d91bd6-1b55-3751-bca7-8b9d33beb7ef"
+      "The B-52's",
+      "The B-52's",
+      "68699ffe-f5fd-337a-8bb9-8a196157afa8"
      ]
     ]
    },
@@ -1532,32 +1532,32 @@ const PUZZLES = [
   ]
  },
  {
-  "id": "easy-5",
+  "id": "easy-5b",
   "level": "easy",
   "groups": [
    {
-    "link": "Albums by The Rolling Stones",
-    "es": "Discos de The Rolling Stones",
+    "link": "90s alternative rock",
+    "es": "Rock alternativo de los 90",
     "items": [
      [
-      "Sticky Fingers",
-      "The Rolling Stones",
-      "4a4213d0-f224-3d51-bcca-476f61162681"
+      "OK Computer",
+      "Radiohead",
+      "b1392450-e666-3926-a536-22c65f834433"
      ],
      [
-      "Exile on Main St.",
-      "The Rolling Stones",
-      "4838a3c9-fd2b-30a5-83eb-e32545b5d7fc"
+      "Siamese Dream",
+      "The Smashing Pumpkins",
+      "a159e102-18bb-42ca-a59e-5f96a7eff241"
      ],
      [
-      "Let It Bleed",
-      "The Rolling Stones",
-      "784c0edd-0f37-33a2-9ca5-dff87b4f999c"
+      "Weezer",
+      "Weezer",
+      "c7b245c9-8099-32ea-af95-893acedde2cf"
      ],
      [
-      "Some Girls",
-      "The Rolling Stones",
-      "b44bc358-a28f-3a1f-b07e-604910f12d37"
+      "Automatic for the People",
+      "R.E.M.",
+      "c86c6af9-d10e-3079-b34b-30b682a797eb"
      ]
     ]
    },
@@ -1642,32 +1642,32 @@ const PUZZLES = [
   ]
  },
  {
-  "id": "easy-6",
+  "id": "easy-6b",
   "level": "easy",
   "groups": [
    {
-    "link": "Albums by Radiohead",
-    "es": "Discos de Radiohead",
+    "link": "60s psychedelic rock",
+    "es": "Rock psicod\u00e9lico de los 60",
     "items": [
      [
-      "OK Computer",
-      "Radiohead",
-      "b1392450-e666-3926-a536-22c65f834433"
+      "Sgt. Pepper's Lonely Hearts Club Band",
+      "The Beatles",
+      "9f7a4c28-8fa2-3113-929c-c47a9f7982c3"
      ],
      [
-      "Kid A",
-      "Radiohead",
-      "e75c0549-ad55-39e3-8025-c72c5d4a3c5d"
+      "Surrealistic Pillow",
+      "Jefferson Airplane",
+      "e6440cd2-5e8e-367d-bc49-cc042b5ef524"
      ],
      [
-      "In Rainbows",
-      "Radiohead",
-      "6e335887-60ba-38f0-95af-fae7774336bf"
+      "The Piper at the Gates of Dawn",
+      "Pink Floyd",
+      "6792b6d1-4e65-3c3c-9d20-d08aa1dcfc60"
      ],
      [
-      "The Bends",
-      "Radiohead",
-      "b8048f24-c026-3398-b23a-b5e50716cbc7"
+      "Disraeli Gears",
+      "Cream",
+      "bbd66e31-ac27-3432-81a7-0d4b4b4c5de5"
      ]
     ]
    },
@@ -1752,12 +1752,12 @@ const PUZZLES = [
   ]
  },
  {
-  "id": "easy-7",
+  "id": "easy-7b",
   "level": "easy",
   "groups": [
    {
-    "link": "Albums by David Bowie",
-    "es": "Discos de David Bowie",
+    "link": "70s glam rock",
+    "es": "Glam rock de los 70",
     "items": [
      [
       "The Rise and Fall of Ziggy Stardust and the Spiders From Mars",
@@ -1765,19 +1765,19 @@ const PUZZLES = [
       "6c9ae3dd-32ad-472c-96be-69d0a3536261"
      ],
      [
-      "Aladdin Sane",
-      "David Bowie",
-      "50f8710f-3ae6-319b-85a7-afe783f13449"
+      "Electric Warrior",
+      "T. Rex",
+      "e53310bf-8ccc-3d7f-a0b7-5ca4dbababcb"
      ],
      [
-      "\"Heroes\"",
-      "David Bowie",
-      "1f5ef8d3-10ca-30eb-b41e-85b16987d412"
+      "Roxy Music",
+      "Roxy Music",
+      "3ff6284f-88b0-3285-895a-61c733e6d4ca"
      ],
      [
-      "Let's Dance",
-      "David Bowie",
-      "75c2bddf-1799-3eda-b6b3-a0cf5189d8ed"
+      "New York Dolls",
+      "New York Dolls",
+      "4cdd4c59-e38f-382b-b01c-e69829faa69c"
      ]
     ]
    },
@@ -1862,7 +1862,7 @@ const PUZZLES = [
   ]
  },
  {
-  "id": "easy-8",
+  "id": "easy-8b",
   "level": "easy",
   "groups": [
    {
@@ -1892,8 +1892,8 @@ const PUZZLES = [
     ]
    },
    {
-    "link": "Albums by U2",
-    "es": "Discos de U2",
+    "link": "80s rock",
+    "es": "Rock de los 80",
     "items": [
      [
       "The Joshua Tree",
@@ -1901,19 +1901,19 @@ const PUZZLES = [
       "6f3e9fa6-be7a-3de8-a2b2-2072ece8a54d"
      ],
      [
-      "Achtung Baby",
-      "U2",
-      "744c7a1b-ac79-35c4-bd92-7e2c6a24c8d8"
+      "Born in the U.S.A.",
+      "Bruce Springsteen",
+      "3c39a076-8e52-38f2-8076-260d0672fb23"
      ],
      [
-      "War",
-      "U2",
-      "c6b36664-7e60-3b3e-a24d-d096c67a11e9"
+      "Disintegration",
+      "The Cure",
+      "494bf606-d2f7-36d0-8340-eadad8601d2b"
      ],
      [
-      "Boy",
-      "U2",
-      "53b0d89e-f856-3015-a3a6-a70e1e935fd6"
+      "Brothers in Arms",
+      "Dire Straits",
+      "b02f651e-32a1-30ae-bc23-070b59170278"
      ]
     ]
    },
@@ -1972,32 +1972,32 @@ const PUZZLES = [
   ]
  },
  {
-  "id": "easy-9",
+  "id": "easy-9b",
   "level": "easy",
   "groups": [
    {
-    "link": "Albums by AC/DC",
-    "es": "Discos de AC/DC",
+    "link": "Arena rock",
+    "es": "Rock de estadio",
     "items": [
      [
-      "Back in Black",
-      "AC/DC",
-      "d3bc1a64-7561-3787-b680-0003aa50f8f1"
+      "A Night at the Opera",
+      "Queen",
+      "6b47c9a0-b9e1-3df9-a5e8-50a6ce0dbdbd"
      ],
      [
-      "Highway to Hell",
-      "AC/DC",
-      "f85647ec-a69b-3b0a-ad04-bb6076c4dcf1"
+      "Boston",
+      "Boston",
+      "f0371fc4-3e22-3d8d-8ce3-4af873ea6f1c"
      ],
      [
-      "Let There Be Rock",
-      "AC/DC",
-      "c9673ff0-15b5-394d-a5ec-3d2a27dfce83"
+      "Escape",
+      "Journey",
+      "89ed7ed6-4292-3892-b0de-c9c27005c08d"
      ],
      [
-      "For Those About to Rock (We Salute You)",
-      "AC/DC",
-      "331084ff-497b-3e3a-958e-0fefdae80cb6"
+      "4",
+      "Foreigner",
+      "b29a37cd-e84f-435e-a671-fd7541f65c53"
      ]
     ]
    },
@@ -2082,12 +2082,12 @@ const PUZZLES = [
   ]
  },
  {
-  "id": "easy-10",
+  "id": "easy-10b",
   "level": "easy",
   "groups": [
    {
-    "link": "Albums by Metallica",
-    "es": "Discos de Metallica",
+    "link": "80s metal",
+    "es": "Metal de los 80",
     "items": [
      [
       "Master of Puppets",
@@ -2095,19 +2095,19 @@ const PUZZLES = [
       "3d00fb45-f8ab-3436-a8e1-b4bfc4d66913"
      ],
      [
-      "Ride the Lightning",
-      "Metallica",
-      "0da580f2-6768-498f-af9d-2becaddf15e0"
+      "The Number of the Beast",
+      "Iron Maiden",
+      "4ebfe175-e7ed-34cd-8e91-67c7e4a53579"
      ],
      [
-      "...And Justice for All",
-      "Metallica",
-      "67553e23-8dad-3792-b6f2-8fedd5650ff3"
+      "Holy Diver",
+      "Dio",
+      "4e7b34de-0d87-356a-a3da-b21f769b7d4d"
      ],
      [
-      "Metallica",
-      "Metallica",
-      "e8f70201-8899-3f0c-9e07-5d6495bc8046"
+      "Reign in Blood",
+      "Slayer",
+      "dbf1b3c0-1efb-4e5f-9fe1-4c42b144aa24"
      ]
     ]
    },
